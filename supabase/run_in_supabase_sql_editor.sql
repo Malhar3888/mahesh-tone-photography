@@ -902,6 +902,25 @@ ALTER TABLE public.gallery_images
   ADD CONSTRAINT gallery_images_category_check
   CHECK (category IN ('Weddings', 'Engagements', 'Pre-Wedding', 'Other Ceremonies'));
 
+UPDATE public.website_content
+SET description = 'Thoughtful photography and film services crafted for weddings, pre-wedding shoots, engagements, and celebrations.'
+WHERE section_key = 'services'
+  AND description = 'Thoughtful photography and film services crafted for weddings, engagements, and family occasions.';
+
+DO $$
+BEGIN
+  IF to_regclass('public.seo_metadata') IS NOT NULL THEN
+    UPDATE public.seo_metadata
+    SET
+      seo_title = 'Wedding & Pre-Wedding Photography Portfolio | Mahesh Tone Photography Satara',
+      meta_description = 'Explore real weddings, pre-wedding photoshoots, engagements, and ceremony photographs and films captured across Satara, Wai, Karad, and nearby regions.',
+      og_description = 'Selected wedding, pre-wedding, and engagement photographs and films captured across Satara.',
+      keywords = 'Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Candid Wedding Photographer Satara, Traditional Wedding Photography Satara',
+      updated_at = NOW()
+    WHERE page_key = 'gallery';
+  END IF;
+END $$;
+
 
 -- Link existing Supabase Auth user(s) as super_admin
 INSERT INTO public.admin_users (id, full_name, email, role, is_active)

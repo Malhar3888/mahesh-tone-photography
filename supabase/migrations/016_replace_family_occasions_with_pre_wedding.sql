@@ -34,12 +34,17 @@ SET description = 'Thoughtful photography and film services crafted for weddings
 WHERE section_key = 'services'
   AND description = 'Thoughtful photography and film services crafted for weddings, engagements, and family occasions.';
 
--- Update SEO metadata for gallery with Pre-Wedding Photography keywords
-UPDATE public.seo_metadata
-SET
-  seo_title = 'Wedding & Pre-Wedding Photography Portfolio | Mahesh Tone Photography Satara',
-  meta_description = 'Explore real weddings, pre-wedding photoshoots, engagements, and ceremony photographs and films captured across Satara, Wai, Karad, and nearby regions.',
-  og_description = 'Selected wedding, pre-wedding, and engagement photographs and films captured across Satara.',
-  keywords = 'Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Candid Wedding Photographer Satara, Traditional Wedding Photography Satara',
-  updated_at = NOW()
-WHERE page_key = 'gallery';
+-- Update SEO metadata for gallery with Pre-Wedding Photography keywords when seo_metadata table exists
+DO $$
+BEGIN
+  IF to_regclass('public.seo_metadata') IS NOT NULL THEN
+    UPDATE public.seo_metadata
+    SET
+      seo_title = 'Wedding & Pre-Wedding Photography Portfolio | Mahesh Tone Photography Satara',
+      meta_description = 'Explore real weddings, pre-wedding photoshoots, engagements, and ceremony photographs and films captured across Satara, Wai, Karad, and nearby regions.',
+      og_description = 'Selected wedding, pre-wedding, and engagement photographs and films captured across Satara.',
+      keywords = 'Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Candid Wedding Photographer Satara, Traditional Wedding Photography Satara',
+      updated_at = NOW()
+    WHERE page_key = 'gallery';
+  END IF;
+END $$;
