@@ -13,7 +13,6 @@ interface HeroSectionProps {
 export function HeroSection({ settings, content }: HeroSectionProps) {
   const heroImage = settings.hero_image_url || content.image_url;
   const businessName = content.title || settings.business_name;
-  const tagline = content.subtitle || settings.tagline;
   const intro = content.description?.trim() || null;
   const primaryButtonText = content.button_text || "View Our Work";
   const primaryButtonLink = content.button_link || "#our-work";
@@ -86,10 +85,6 @@ export function HeroSection({ settings, content }: HeroSectionProps) {
               &ndash; Wedding Photographer in Satara
             </span>
           </h1>
-
-          <p className="font-accent mt-5 text-2xl italic tracking-wide text-[#EFE6DA] sm:text-3xl">
-            {tagline}
-          </p>
 
           {intro ? (
             <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
