@@ -70,7 +70,7 @@ export function HeroSection({ settings, content }: HeroSectionProps) {
         className="pointer-events-none absolute inset-x-4 bottom-4 top-20 border border-white/15 sm:inset-x-8 sm:bottom-8 sm:top-22"
       />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-6 py-20 text-center">
+      <div className="relative z-10 mx-auto max-w-4xl px-6 pt-32 pb-16 text-center sm:pt-36 sm:pb-20 lg:pt-40">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
