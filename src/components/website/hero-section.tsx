@@ -54,7 +54,7 @@ export function HeroSection({ settings, content }: HeroSectionProps) {
         poster={heroImage || undefined}
         className="protected-media pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center"
       >
-        <source src="/videos/open.mp4" type="video/mp4" />
+        <source src="/videos/latest.mp4" type="video/mp4" />
       </video>
 
       {/* Subtle atmospheric overlay for editorial readability */}
