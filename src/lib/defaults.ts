@@ -1,0 +1,160 @@
+import type {
+  SectionKey,
+  ServiceItem,
+  SiteSettings,
+  WebsiteContent,
+} from "@/types/database";
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  id: "default-settings",
+  business_name: "Mahesh Tone Photography",
+  owner_name: "Mahesh Tone",
+  tagline: "28 years of experience, devoted to your memories",
+  experience_years: 28,
+  location: "Satara, Maharashtra, India",
+  mobile_number: "8975222100",
+  whatsapp_number: "8975222100",
+  email: "tonedigitals.mahesh@gmail.com",
+  address:
+    "19/2 A, Prassana Plaza, Pantacha Got, Satara, Maharashtra 415001",
+  google_maps_url:
+    "https://www.google.com/maps/place/Mahesh+Tone+Photography/@17.6895878,74.0009704,21z/data=!4m6!3m5!1s0x3bc2397ecf6f5827:0x60158e5500c55c78!8m2!3d17.6895321!4d74.0010987!16s%2Fg%2F11gjtzv_zb?entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D",
+  google_maps_embed_url:
+    "https://www.google.com/maps?q=17.6895321,74.0010987&z=18&output=embed",
+  logo_url: null,
+  hero_image_url: null,
+  about_image_url: null,
+  instagram_url: null,
+  facebook_url: null,
+  youtube_url: null,
+  footer_text:
+    "28 years of experience, devoted to your memories. Satara, Maharashtra, India.",
+  seo_title: "Wedding Photographer in Satara | Mahesh Tone Photography",
+  seo_description:
+    "Looking for a wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos and family occasions. Contact us to capture your special moments.",
+  seo_keywords:
+    "Wedding Photographer in Satara, Best Photographer in Satara, Wedding Photography in Satara, Photographer in Satara, Photography Studio in Satara, Mahesh Tone Photography",
+  business_description:
+    "Mahesh Tone Photography is a photography and videography studio in Satara, Maharashtra with 28 years of experience capturing weddings, cinematic wedding videos, engagements, and family occasions.",
+  default_og_image_url: null,
+  google_rating: 5.0,
+  google_reviews_count: 54,
+  watermark_enabled: false,
+  watermark_text: "Mahesh Tone Photography",
+  created_at: new Date(0).toISOString(),
+  updated_at: new Date(0).toISOString(),
+};
+
+export const DEFAULT_WEBSITE_CONTENT: Record<SectionKey, WebsiteContent> = {
+  home: {
+    id: "default-home",
+    section_key: "home",
+    title: "Mahesh Tone Photography",
+    subtitle: "28 years of experience, devoted to your memories",
+    description: null,
+    image_url: null,
+    button_text: "View Our Work",
+    button_link: "#our-work",
+    is_published: true,
+    updated_at: new Date(0).toISOString(),
+  },
+  about: {
+    id: "default-about",
+    section_key: "about",
+    title: "Hello, I am Mahesh Tone.",
+    subtitle: "About Us",
+    description:
+      "I have been working in photography and videography for the past 28 years. Along the way, I have had the opportunity to witness many families' happiest moments, and I am grateful to them.\n\nCameras and technology have changed over time, but my aim remains the same: to preserve your memories with care and honesty.",
+    image_url: null,
+    button_text: null,
+    button_link: null,
+    is_published: true,
+    updated_at: new Date(0).toISOString(),
+  },
+  services: {
+    id: "default-services",
+    section_key: "services",
+    title: "Our Services",
+    subtitle: "28 Years of Photography & Videography Experience",
+    description:
+      "Thoughtful photography and film services crafted for weddings, engagements, and family occasions.",
+    image_url: null,
+    button_text: null,
+    button_link: null,
+    is_published: true,
+    updated_at: new Date(0).toISOString(),
+  },
+  gallery: {
+    id: "default-gallery",
+    section_key: "gallery",
+    title: "Our Work",
+    subtitle: "Selected Moments",
+    description:
+      "Happy moments from some of our families, shared with their permission.",
+    image_url: null,
+    button_text: null,
+    button_link: null,
+    is_published: true,
+    updated_at: new Date(0).toISOString(),
+  },
+  contact: {
+    id: "default-contact",
+    section_key: "contact",
+    title: "Contact",
+    subtitle: "Let's Talk About Your Celebration",
+    description:
+      "Tell us the date and venue of your event, and let's have a relaxed conversation.",
+    image_url: null,
+    button_text: "Send Inquiry",
+    button_link: "#contact",
+    is_published: true,
+    updated_at: new Date(0).toISOString(),
+  },
+};
+
+export const DEFAULT_SERVICES: ServiceItem[] = [
+  {
+    id: "default-service-1",
+    title: "Wedding Photography",
+    description: "rituals, relatives and joyful moments.",
+    image_url: null,
+    storage_path: null,
+    display_order: 1,
+    is_published: true,
+    created_at: new Date(0).toISOString(),
+    updated_at: new Date(0).toISOString(),
+  },
+  {
+    id: "default-service-2",
+    title: "Cinematic Wedding Video",
+    description: "the story of your wedding, beautifully told.",
+    image_url: null,
+    storage_path: null,
+    display_order: 2,
+    is_published: true,
+    created_at: new Date(0).toISOString(),
+    updated_at: new Date(0).toISOString(),
+  },
+  {
+    id: "default-service-3",
+    title: "Engagement and Other Ceremonies",
+    description: "every special family occasion.",
+    image_url: null,
+    storage_path: null,
+    display_order: 3,
+    is_published: true,
+    created_at: new Date(0).toISOString(),
+    updated_at: new Date(0).toISOString(),
+  },
+  {
+    id: "default-service-4",
+    title: "Video Editing",
+    description: "highlight reels and full-length videos.",
+    image_url: null,
+    storage_path: null,
+    display_order: 4,
+    is_published: true,
+    created_at: new Date(0).toISOString(),
+    updated_at: new Date(0).toISOString(),
+  },
+];

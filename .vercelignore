@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+
+# Local secrets
+.env
+.env*.local
+
+# Duplicate unreferenced source video (public/videos/open.mp4 is served instead)
+src/VIdeos
