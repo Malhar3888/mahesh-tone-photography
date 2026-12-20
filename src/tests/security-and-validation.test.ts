@@ -20,7 +20,8 @@ import {
   DEFAULT_SEO_METADATA,
 } from "@/lib/seo";
 import { updateAdminProfileSchema } from "@/validations/auth.schema";
-import { videoSchema } from "@/validations/gallery.schema";
+import { GALLERY_CATEGORIES } from "@/types/database";
+import { galleryImageCreateSchema, videoSchema } from "@/validations/gallery.schema";
 import { inquirySchema } from "@/validations/inquiry.schema";
 import { blogPostSchema, seoMetadataSchema } from "@/validations/seo.schema";
 import {
@@ -193,6 +194,7 @@ describe("Supabase SQL migrations & RLS policies", () => {
       "013_create_analytics.sql",
       "014_create_seo_and_blog.sql",
       "015_add_watermark_settings.sql",
+      "016_replace_family_occasions_with_pre_wedding.sql",
     ];
 
     for (const file of expected) {
@@ -316,5 +318,44 @@ describe("Technical SEO metadata, JSON-LD, and blog validation", () => {
         watermark_text: "",
       }).success
     ).toBe(true);
+  });
+
+  it("replaces Family Occasions with Pre-Wedding across gallery categories, validation, and SEO", () => {
+    expect(GALLERY_CATEGORIES).toEqual([
+      "Weddings",
+      "Engagements",
+      "Pre-Wedding",
+      "Other Ceremonies",
+    ]);
+    expect(GALLERY_CATEGORIES).not.toContain("Family Occasions");
+
+    expect(
+      galleryImageCreateSchema.safeParse({
+        title: "Couple Sunset Portrait",
+        category: "Pre-Wedding",
+        alt_text: "Pre wedding photoshoot in Satara by Mahesh Tone Photography",
+        display_order: 1,
+        is_featured: true,
+        is_published: true,
+      }).success
+    ).toBe(true);
+
+    expect(
+      galleryImageCreateSchema.safeParse({
+        title: "Legacy Entry",
+        category: "Family Occasions",
+        alt_text: "Legacy alt text",
+        display_order: 1,
+        is_featured: false,
+        is_published: true,
+      }).success
+    ).toBe(false);
+
+    expect(DEFAULT_SEO_METADATA.gallery.keywords).toContain(
+      "Pre Wedding Photography"
+    );
+    expect(DEFAULT_SEO_METADATA.gallery.meta_description).not.toContain(
+      "Family Occasions"
+    );
   });
 });

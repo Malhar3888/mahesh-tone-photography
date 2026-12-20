@@ -5,7 +5,7 @@ export type SectionKey = "home" | "about" | "services" | "gallery" | "contact";
 export const GALLERY_CATEGORIES = [
   "Weddings",
   "Engagements",
-  "Family Occasions",
+  "Pre-Wedding",
   "Other Ceremonies",
 ] as const;
 

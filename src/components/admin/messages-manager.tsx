@@ -69,7 +69,7 @@ interface MessagesManagerProps {
 const EVENT_TYPES = [
   "Wedding",
   "Engagement",
-  "Family Occasion",
+  "Pre-Wedding",
   "Other Ceremony",
 ] as const;
 

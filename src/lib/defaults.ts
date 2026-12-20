@@ -31,11 +31,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     "28 years of experience, devoted to your memories. Satara, Maharashtra, India.",
   seo_title: "Wedding Photographer in Satara | Mahesh Tone Photography",
   seo_description:
-    "Looking for a wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos and family occasions. Contact us to capture your special moments.",
+    "Looking for a wedding or pre-wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, pre-wedding photoshoots, cinematic wedding videos, and couple photography.",
   seo_keywords:
-    "Wedding Photographer in Satara, Best Photographer in Satara, Wedding Photography in Satara, Photographer in Satara, Photography Studio in Satara, Mahesh Tone Photography",
+    "Wedding Photographer in Satara, Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Best Photographer in Satara, Mahesh Tone Photography",
   business_description:
-    "Mahesh Tone Photography is a photography and videography studio in Satara, Maharashtra with 28 years of experience capturing weddings, cinematic wedding videos, engagements, and family occasions.",
+    "Mahesh Tone Photography is a photography and videography studio in Satara, Maharashtra with 28 years of experience capturing weddings, cinematic pre-wedding photography, engagements, and celebrations.",
   default_og_image_url: null,
   google_rating: 5.0,
   google_reviews_count: 54,
@@ -77,7 +77,7 @@ export const DEFAULT_WEBSITE_CONTENT: Record<SectionKey, WebsiteContent> = {
     title: "Our Services",
     subtitle: "28 Years of Photography & Videography Experience",
     description:
-      "Thoughtful photography and film services crafted for weddings, engagements, and family occasions.",
+      "Thoughtful photography and film services crafted for weddings, pre-wedding shoots, engagements, and celebrations.",
     image_url: null,
     button_text: null,
     button_link: null,

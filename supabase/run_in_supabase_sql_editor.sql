@@ -119,7 +119,7 @@ CREATE TABLE IF NOT EXISTS public.gallery_images (
   image_url TEXT NOT NULL,
   storage_path TEXT NOT NULL,
   category TEXT NOT NULL CHECK (
-    category IN ('Weddings', 'Engagements', 'Family Occasions', 'Other Ceremonies')
+    category IN ('Weddings', 'Engagements', 'Pre-Wedding', 'Other Ceremonies')
   ),
   alt_text TEXT NOT NULL,
   display_order INTEGER NOT NULL DEFAULT 0,
@@ -830,12 +830,12 @@ VALUES
   ),
   (
     'gallery',
-    'Wedding & Family Photography Portfolio | Mahesh Tone Photography Satara',
-    'Explore real weddings, engagements, and family occasion photographs and films captured across Satara, Wai, Karad, and nearby regions.',
+    'Wedding & Pre-Wedding Photography Portfolio | Mahesh Tone Photography Satara',
+    'Explore real weddings, pre-wedding photoshoots, engagements, and ceremony photographs and films captured across Satara, Wai, Karad, and nearby regions.',
     NULL,
     'Our Work | Mahesh Tone Photography Portfolio',
-    'Selected wedding photographs and films shared with permission by families across Satara.',
-    'Candid Wedding Photographer Satara, Traditional Wedding Photography Satara, Family Photography Satara',
+    'Selected wedding, pre-wedding, and engagement photographs and films captured across Satara.',
+    'Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Candid Wedding Photographer Satara, Traditional Wedding Photography Satara',
     TRUE,
     TRUE
   ),
@@ -874,6 +874,33 @@ UPDATE public.site_settings
 SET
   watermark_enabled = FALSE,
   watermark_text = COALESCE(watermark_text, 'Mahesh Tone Photography');
+
+-- 016_replace_family_occasions_with_pre_wedding.sql
+DO $$
+DECLARE
+  constraint_name TEXT;
+BEGIN
+  FOR constraint_name IN
+    SELECT con.conname
+    FROM pg_constraint con
+    JOIN pg_class rel ON rel.oid = con.conrelid
+    JOIN pg_namespace nsp ON nsp.oid = rel.relnamespace
+    WHERE nsp.nspname = 'public'
+      AND rel.relname = 'gallery_images'
+      AND con.contype = 'c'
+      AND pg_get_constraintdef(con.oid) ILIKE '%category%'
+  LOOP
+    EXECUTE format('ALTER TABLE public.gallery_images DROP CONSTRAINT IF EXISTS %I', constraint_name);
+  END LOOP;
+END $$;
+
+UPDATE public.gallery_images
+SET category = 'Other Ceremonies'
+WHERE category = 'Family Occasions';
+
+ALTER TABLE public.gallery_images
+  ADD CONSTRAINT gallery_images_category_check
+  CHECK (category IN ('Weddings', 'Engagements', 'Pre-Wedding', 'Other Ceremonies'));
 
 
 -- Link existing Supabase Auth user(s) as super_admin

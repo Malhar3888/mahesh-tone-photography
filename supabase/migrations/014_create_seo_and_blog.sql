@@ -153,12 +153,12 @@ VALUES
   ),
   (
     'gallery',
-    'Wedding & Family Photography Portfolio | Mahesh Tone Photography Satara',
-    'Explore real weddings, engagements, and family occasion photographs and films captured across Satara, Wai, Karad, and nearby regions.',
+    'Wedding & Pre-Wedding Photography Portfolio | Mahesh Tone Photography Satara',
+    'Explore real weddings, pre-wedding photoshoots, engagements, and ceremony photographs and films captured across Satara, Wai, Karad, and nearby regions.',
     NULL,
     'Our Work | Mahesh Tone Photography Portfolio',
-    'Selected wedding photographs and films shared with permission by families across Satara.',
-    'Candid Wedding Photographer Satara, Traditional Wedding Photography Satara, Family Photography Satara',
+    'Selected wedding, pre-wedding, and engagement photographs and films captured across Satara.',
+    'Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Candid Wedding Photographer Satara, Traditional Wedding Photography Satara',
     TRUE,
     TRUE
   ),

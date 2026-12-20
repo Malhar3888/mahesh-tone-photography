@@ -198,13 +198,29 @@ export function PortfolioSection({
             <h3 className="font-heading mt-4 text-xl text-[#262626]">
               {images.length === 0
                 ? "Portfolio Photographs Coming Soon"
-                : `No photographs in ${selectedCategory} yet`}
+                : selectedCategory === "Pre-Wedding"
+                  ? "Pre-Wedding Portfolio Coming Soon"
+                  : `No photographs in ${selectedCategory} yet`}
             </h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#77716A]">
               {images.length === 0
-                ? "Published family and wedding photographs uploaded via the studio Admin Panel will appear here."
-                : "Try selecting another category or view all published moments."}
+                ? "Published wedding, engagement, and pre-wedding photographs uploaded via the studio Admin Panel will appear here."
+                : selectedCategory === "Pre-Wedding"
+                  ? "Pre-Wedding couple photoshoot moments added via the studio Admin Panel will appear here soon."
+                  : "Try selecting another category or view all published moments."}
             </p>
+            {selectedCategory !== "All" && images.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All");
+                  setLightboxIndex(null);
+                }}
+                className="mt-5 inline-flex cursor-pointer items-center justify-center border border-[#262626] bg-white px-5 py-2 text-xs tracking-[0.16em] text-[#262626] uppercase transition-colors hover:bg-[#262626] hover:text-white"
+              >
+                View All Categories
+              </button>
+            ) : null}
           </div>
         )}
 

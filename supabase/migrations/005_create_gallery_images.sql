@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS public.gallery_images (
   image_url TEXT NOT NULL,
   storage_path TEXT NOT NULL,
   category TEXT NOT NULL CHECK (
-    category IN ('Weddings', 'Engagements', 'Family Occasions', 'Other Ceremonies')
+    category IN ('Weddings', 'Engagements', 'Pre-Wedding', 'Other Ceremonies')
   ),
   alt_text TEXT NOT NULL,
   display_order INTEGER NOT NULL DEFAULT 0,

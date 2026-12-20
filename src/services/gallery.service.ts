@@ -1,8 +1,28 @@
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/services/auth.service";
-import type { GalleryCategory, GalleryImage } from "@/types/database";
+import {
+  GALLERY_CATEGORIES,
+  type GalleryCategory,
+  type GalleryImage,
+} from "@/types/database";
 import type { GalleryImageUpdateInput } from "@/validations/gallery.schema";
+
+function normalizeGalleryCategory(raw: string): GalleryCategory {
+  if (
+    (GALLERY_CATEGORIES as readonly string[]).includes(raw)
+  ) {
+    return raw as GalleryCategory;
+  }
+  return "Other Ceremonies";
+}
+
+function normalizeGalleryRows(rows: GalleryImage[]): GalleryImage[] {
+  return rows.map((row) => ({
+    ...row,
+    category: normalizeGalleryCategory(row.category),
+  }));
+}
 
 export async function getPublishedGalleryImages(
   category?: GalleryCategory
@@ -30,7 +50,7 @@ export async function getPublishedGalleryImages(
       return [];
     }
 
-    return data as GalleryImage[];
+    return normalizeGalleryRows(data as GalleryImage[]);
   } catch {
     return [];
   }
@@ -48,7 +68,7 @@ export async function getAllGalleryImagesForAdmin(): Promise<GalleryImage[]> {
     throw new Error(error.message);
   }
 
-  return (data as GalleryImage[]) ?? [];
+  return normalizeGalleryRows((data as GalleryImage[]) ?? []);
 }
 
 export async function createGalleryImageRecord(input: {
@@ -81,6 +101,11 @@ export async function createGalleryImageRecord(input: {
     .single();
 
   if (error) {
+    if (error.message.includes("gallery_images_category_check")) {
+      throw new Error(
+        "Database category constraint needs migration 016_replace_family_occasions_with_pre_wedding.sql to support Pre-Wedding."
+      );
+    }
     throw new Error(error.message);
   }
 
@@ -108,6 +133,11 @@ export async function updateGalleryImage(
     .single();
 
   if (error) {
+    if (error.message.includes("gallery_images_category_check")) {
+      throw new Error(
+        "Database category constraint needs migration 016_replace_family_occasions_with_pre_wedding.sql to support Pre-Wedding."
+      );
+    }
     throw new Error(error.message);
   }
 

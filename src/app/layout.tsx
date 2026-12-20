@@ -29,7 +29,16 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: "Wedding Photographer in Satara | Mahesh Tone Photography",
   description:
-    "Looking for a wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos and family occasions. Contact us to capture your special moments.",
+    "Looking for a wedding or pre-wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic pre-wedding shoots, and couple photography.",
+  keywords: [
+    "Wedding Photographer in Satara",
+    "Pre Wedding Photography",
+    "Pre Wedding Photoshoot",
+    "Couple Photography",
+    "Pre Wedding Photographer",
+    "Cinematic Pre Wedding Photography",
+    "Mahesh Tone Photography",
+  ],
 };
 
 export default function RootLayout({

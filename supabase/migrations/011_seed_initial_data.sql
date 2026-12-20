@@ -44,7 +44,7 @@ SELECT
   NULL,
   '28 years of experience, devoted to your memories. Satara, Maharashtra, India.',
   'Mahesh Tone Photography | Wedding Photography & Videography in Satara',
-  '28 years of experience capturing weddings, engagements, and joyful family occasions naturally in Satara, Maharashtra, India.'
+  '28 years of experience capturing weddings, pre-wedding photoshoots, and joyful celebrations naturally in Satara, Maharashtra, India.'
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings);
 
 INSERT INTO public.website_content (
@@ -79,7 +79,7 @@ VALUES
     'services',
     'Our Services',
     '28 Years of Photography & Videography Experience',
-    'Thoughtful photography and film services crafted for weddings, engagements, and family occasions.',
+    'Thoughtful photography and film services crafted for weddings, pre-wedding shoots, engagements, and celebrations.',
     NULL,
     NULL,
     TRUE

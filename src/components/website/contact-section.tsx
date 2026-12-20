@@ -30,7 +30,7 @@ interface ContactSectionProps {
 const EVENT_TYPE_OPTIONS = [
   "Wedding",
   "Engagement",
-  "Family Occasion",
+  "Pre-Wedding",
   "Other Ceremony",
 ] as const;
 

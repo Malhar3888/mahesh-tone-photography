@@ -30,14 +30,14 @@ export const DEFAULT_SEO_METADATA: Record<SeoPageKey, SeoMetadataRecord> = {
     page_key: "home",
     seo_title: "Wedding Photographer in Satara | Mahesh Tone Photography",
     meta_description:
-      "Looking for a wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos and family occasions. Contact us to capture your special moments.",
+      "Looking for a wedding or pre-wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos, and couple photoshoots.",
     canonical_url: null,
     og_title: "Wedding Photographer in Satara | Mahesh Tone Photography",
     og_description:
-      "28 years of experience in wedding photography, cinematic wedding videos, and joyful family occasions in Satara, Maharashtra.",
+      "28 years of experience in wedding photography, pre-wedding photoshoots, cinematic wedding videos, and joyful celebrations in Satara, Maharashtra.",
     og_image_url: null,
     keywords:
-      "Wedding Photographer in Satara, Best Photographer in Satara, Wedding Photography in Satara, Photographer in Satara, Photography Studio in Satara, Mahesh Tone Photography",
+      "Wedding Photographer in Satara, Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Best Photographer in Satara, Photography Studio in Satara, Mahesh Tone Photography",
     robots_index: true,
     robots_follow: true,
     updated_at: new Date(0).toISOString(),
@@ -63,17 +63,17 @@ export const DEFAULT_SEO_METADATA: Record<SeoPageKey, SeoMetadataRecord> = {
     id: "default-seo-services",
     page_key: "services",
     seo_title:
-      "Wedding Photography & Video Services in Satara | Mahesh Tone Photography",
+      "Wedding & Pre-Wedding Photography Services in Satara | Mahesh Tone Photography",
     meta_description:
-      "Wedding photography, cinematic wedding videos, engagement ceremonies, and video editing in Satara, Maharashtra.",
+      "Wedding photography, cinematic pre-wedding photography, engagement ceremonies, and video editing in Satara, Maharashtra.",
     canonical_url: null,
     og_title:
-      "Wedding Photography Services in Satara | Mahesh Tone Photography",
+      "Wedding & Pre-Wedding Photography Services in Satara | Mahesh Tone Photography",
     og_description:
-      "Wedding photography, cinematic wedding films, engagement coverage, and highlight video editing in Satara.",
+      "Wedding photography, pre-wedding photoshoots, cinematic wedding films, engagement coverage, and video editing in Satara.",
     og_image_url: null,
     keywords:
-      "Wedding Photography and Videography Satara, Cinematic Wedding Video Satara, Engagement Photographer Satara, Wedding Video Editing Satara",
+      "Wedding Photography and Videography Satara, Pre Wedding Photography, Pre Wedding Photoshoot, Cinematic Pre Wedding Photography, Engagement Photographer Satara, Wedding Video Editing Satara",
     robots_index: true,
     robots_follow: true,
     updated_at: new Date(0).toISOString(),
@@ -82,16 +82,16 @@ export const DEFAULT_SEO_METADATA: Record<SeoPageKey, SeoMetadataRecord> = {
     id: "default-seo-gallery",
     page_key: "gallery",
     seo_title:
-      "Wedding & Family Photography Portfolio | Mahesh Tone Photography Satara",
+      "Wedding & Pre-Wedding Photography Portfolio | Mahesh Tone Photography Satara",
     meta_description:
-      "Explore real weddings, engagements, and family occasion photographs and films captured across Satara, Wai, Karad, and nearby regions.",
+      "Explore real weddings, pre-wedding photoshoots, engagements, and ceremony photographs and films captured across Satara, Wai, Karad, and nearby regions.",
     canonical_url: null,
     og_title: "Our Work | Mahesh Tone Photography Portfolio",
     og_description:
-      "Selected wedding photographs and films shared with permission by families across Satara.",
+      "Selected wedding, pre-wedding, and engagement photographs and films captured across Satara.",
     og_image_url: null,
     keywords:
-      "Candid Wedding Photographer Satara, Traditional Wedding Photography Satara, Family Photography Satara",
+      "Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Candid Wedding Photographer Satara, Traditional Wedding Photography Satara",
     robots_index: true,
     robots_follow: true,
     updated_at: new Date(0).toISOString(),
