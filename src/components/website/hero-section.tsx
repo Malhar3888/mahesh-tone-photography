@@ -63,12 +63,6 @@ export function HeroSection({ settings, content }: HeroSectionProps) {
         className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/65"
       />
 
-      {/* Architectural hairline frame */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-4 top-20 border border-white/15 sm:inset-x-8 sm:bottom-8 sm:top-22"
-      />
-
       <div className="relative z-10 mx-auto max-w-4xl px-6 pt-32 pb-16 text-center sm:pt-36 sm:pb-20 lg:pt-40">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
