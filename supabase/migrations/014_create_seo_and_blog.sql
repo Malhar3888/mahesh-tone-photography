@@ -9,12 +9,21 @@ ALTER TABLE public.site_settings
 
 UPDATE public.site_settings
 SET
-  address = '19/2 A, Prassana Plaza, Pantacha Got, Satara, Maharashtra 415001',
-  seo_title = 'Wedding Photographer in Satara | Mahesh Tone Photography',
-  seo_description = 'Looking for a wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos and family occasions. Contact us to capture your special moments.',
+  address = COALESCE(
+    NULLIF(address, ''),
+    '19/2A, Pantacha got, Karanje Turf Satara, Satara, Maharashtra 415001'
+  ),
+  seo_title = COALESCE(
+    NULLIF(seo_title, ''),
+    'Wedding Photographer in Satara | Mahesh Tone Photography'
+  ),
+  seo_description = COALESCE(
+    NULLIF(seo_description, ''),
+    'Looking for a wedding or pre-wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos, and couple photoshoots.'
+  ),
   business_description = COALESCE(
     business_description,
-    'Mahesh Tone Photography is a Satara-based photography and videography studio with 28 years of experience capturing weddings, cinematic wedding films, engagements, and joyful family occasions.'
+    'Mahesh Tone Photography is a Satara-based photography and videography studio with 28 years of experience capturing weddings, cinematic pre-wedding photography, engagements, and celebrations.'
   ),
   google_rating = COALESCE(google_rating, 5.0),
   google_reviews_count = COALESCE(google_reviews_count, 54);
@@ -121,11 +130,11 @@ VALUES
   (
     'home',
     'Wedding Photographer in Satara | Mahesh Tone Photography',
-    'Looking for a wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos and family occasions. Contact us to capture your special moments.',
+    'Looking for a wedding or pre-wedding photographer in Satara? Mahesh Tone Photography brings 28 years of experience in wedding photography, cinematic wedding videos, and couple photoshoots.',
     NULL,
     'Wedding Photographer in Satara | Mahesh Tone Photography',
-    '28 years of experience in wedding photography, cinematic wedding films, engagements, and family occasions in Satara, Maharashtra.',
-    'Wedding Photographer in Satara, Best Photographer in Satara, Wedding Photography in Satara, Photography Studio in Satara, Mahesh Tone Photography',
+    '28 years of experience in wedding photography, pre-wedding photoshoots, cinematic wedding videos, and joyful celebrations in Satara, Maharashtra.',
+    'Wedding Photographer in Satara, Pre Wedding Photography, Pre Wedding Photoshoot, Couple Photography, Pre Wedding Photographer, Cinematic Pre Wedding Photography, Best Photographer in Satara, Mahesh Tone Photography',
     TRUE,
     TRUE
   ),
