@@ -66,3 +66,4 @@ Official website and studio management admin panel for **Mahesh Tone Photography
 - [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) — Step-by-step Supabase project, auth, storage, and deployment guide.
 - [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) — Full table definitions, constraints, and RLS policies.
 "# mahesh-tone-photography" 
+"# mahesh-tone-photography" 
