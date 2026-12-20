@@ -5,17 +5,84 @@ import {
   type StudioBucket,
 } from "@/lib/upload-validation";
 
-const SERVER_PROXY_LIMIT_BYTES = 4 * 1024 * 1024;
+const SERVER_PROXY_LIMIT_BYTES = 3.5 * 1024 * 1024;
+const MAX_CLIENT_CANVAS_DIMENSION = 3200;
 
 export interface UploadedImageResult {
   url: string;
   storagePath: string;
 }
 
+async function compressOversizedImageIfPossible(
+  file: File,
+  maxBytes: number
+): Promise<File> {
+  if (
+    typeof window === "undefined" ||
+    file.size <= maxBytes ||
+    file.type === "image/svg+xml"
+  ) {
+    return file;
+  }
+
+  let bitmap: ImageBitmap | null = null;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    return file;
+  }
+
+  try {
+    const scale = Math.min(
+      1,
+      MAX_CLIENT_CANVAS_DIMENSION / Math.max(bitmap.width, bitmap.height)
+    );
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+
+    ctx.drawImage(bitmap, 0, 0, width, height);
+
+    const qualities = [0.92, 0.85, 0.78, 0.7];
+    for (const quality of qualities) {
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/webp", quality)
+      );
+      if (blob && blob.size > 0 && blob.size <= maxBytes) {
+        const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+        return new File([blob], `${baseName}.webp`, { type: "image/webp" });
+      }
+    }
+
+    return file;
+  } finally {
+    bitmap.close();
+  }
+}
+
+async function parseErrorResponse(res: Response, fallback: string): Promise<string> {
+  const text = await res.text().catch(() => "");
+  if (!text) return `${fallback} (HTTP ${res.status})`;
+  try {
+    const parsed = JSON.parse(text) as { error?: string };
+    return parsed.error || `${fallback} (HTTP ${res.status})`;
+  } catch {
+    if (res.status === 413) {
+      return "Image request exceeded serverless payload limit; switching to direct upload.";
+    }
+    return `${fallback} (HTTP ${res.status})`;
+  }
+}
+
 /**
- * Uploads an admin image either through /api/admin/upload (<= 4 MB) or via
- * a server-authorized Supabase signed upload URL (> 4 MB) to stay safely
- * below Vercel's 4.5 MB serverless request payload limit.
+ * Uploads an admin image either through /api/admin/upload (<= 3.5 MB) or directly
+ * to Supabase Storage for larger files (avoiding Vercel's 4.5 MB body limit),
+ * and optimizes oversized (> maxBytes) raster photos cleanly when possible.
  */
 export async function uploadStudioImage(
   file: File,
@@ -23,17 +90,19 @@ export async function uploadStudioImage(
   folder: string
 ): Promise<UploadedImageResult> {
   const maxBytes = getBucketMaxBytes(bucket);
-  if (file.size <= 0 || file.size > maxBytes) {
+  const preparedFile = await compressOversizedImageIfPossible(file, maxBytes);
+
+  if (preparedFile.size <= 0 || preparedFile.size > maxBytes) {
     throw new Error(
-      `File size must be between 1 byte and ${Math.round(
+      `File size is ${(preparedFile.size / (1024 * 1024)).toFixed(1)} MB; limit is ${Math.round(
         maxBytes / (1024 * 1024)
       )} MB.`
     );
   }
 
-  if (file.size <= SERVER_PROXY_LIMIT_BYTES) {
+  if (preparedFile.size <= SERVER_PROXY_LIMIT_BYTES) {
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", preparedFile);
     formData.append("bucket", bucket);
     formData.append("folder", folder);
 
@@ -41,21 +110,28 @@ export async function uploadStudioImage(
       method: "POST",
       body: formData,
     });
-    const payload = (await res.json()) as {
+
+    if (!res.ok) {
+      throw new Error(await parseErrorResponse(res, "Upload failed"));
+    }
+
+    const payload = (await res.json().catch(() => null)) as {
       url?: string;
       storagePath?: string;
       error?: string;
-    };
+    } | null;
 
-    if (!res.ok || !payload.url || !payload.storagePath) {
-      throw new Error(payload.error || "Upload failed.");
+    if (!payload?.url || !payload?.storagePath) {
+      throw new Error(payload?.error || "Upload failed: empty server response.");
     }
 
     return { url: payload.url, storagePath: payload.storagePath };
   }
 
-  // Validate magic bytes client-side before requesting a signed upload URL
-  const headerSlice = new Uint8Array(await file.slice(0, 512).arrayBuffer());
+  // Validate magic bytes client-side before requesting server-authorized upload path
+  const headerSlice = new Uint8Array(
+    await preparedFile.slice(0, 512).arrayBuffer()
+  );
   const detected = detectImageTypeFromBytes(headerSlice, bucket === "branding");
   if (!detected) {
     throw new Error(
@@ -69,34 +145,56 @@ export async function uploadStudioImage(
     body: JSON.stringify({
       bucket,
       folder,
-      fileName: file.name,
-      fileSize: file.size,
+      fileName: preparedFile.name,
+      fileSize: preparedFile.size,
       extension: detected.extension,
       mime: detected.mime,
     }),
   });
 
-  const signed = (await signRes.json()) as {
+  if (!signRes.ok) {
+    throw new Error(
+      await parseErrorResponse(signRes, "Could not prepare storage upload")
+    );
+  }
+
+  const signed = (await signRes.json().catch(() => null)) as {
     token?: string;
     storagePath?: string;
     url?: string;
     error?: string;
-  };
+  } | null;
 
-  if (!signRes.ok || !signed.token || !signed.storagePath || !signed.url) {
-    throw new Error(signed.error || "Could not prepare upload.");
+  if (!signed?.storagePath || !signed?.url) {
+    throw new Error(signed?.error || "Could not prepare upload path.");
   }
 
   const supabase = createClient();
-  const { error: uploadError } = await supabase.storage
+
+  if (signed.token) {
+    const { error: signedUploadError } = await supabase.storage
+      .from(bucket)
+      .uploadToSignedUrl(signed.storagePath, signed.token, preparedFile, {
+        contentType: detected.mime,
+        cacheControl: "31536000",
+      });
+
+    if (!signedUploadError) {
+      return { url: signed.url, storagePath: signed.storagePath };
+    }
+  }
+
+  // Fallback to authenticated direct Storage upload under active-admin RLS policy
+  const { error: directUploadError } = await supabase.storage
     .from(bucket)
-    .uploadToSignedUrl(signed.storagePath, signed.token, file, {
+    .upload(signed.storagePath, preparedFile, {
       contentType: detected.mime,
       cacheControl: "31536000",
+      upsert: false,
     });
 
-  if (uploadError) {
-    throw new Error(uploadError.message);
+  if (directUploadError) {
+    throw new Error(`Storage upload failed: ${directUploadError.message}`);
   }
 
   return { url: signed.url, storagePath: signed.storagePath };

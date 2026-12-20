@@ -67,19 +67,12 @@ export async function POST(request: Request) {
       .from(bucket)
       .createSignedUploadUrl(storagePath);
 
-    if (error || !data) {
-      return NextResponse.json(
-        { error: error?.message || "Failed to initialize signed upload." },
-        { status: 500 }
-      );
-    }
-
     const {
       data: { publicUrl },
     } = supabase.storage.from(bucket).getPublicUrl(storagePath);
 
     return NextResponse.json({
-      token: data.token,
+      token: !error && data ? data.token : null,
       storagePath,
       url: publicUrl,
       mime,

@@ -132,6 +132,7 @@ export function GalleryManager({ initialImages }: GalleryManagerProps) {
     setUploading(true);
     let successCount = 0;
     const nextImages = [...images];
+    const remainingQueue: QueuedFile[] = [];
     let nextOrder =
       images.reduce((max, item) => Math.max(max, item.display_order), 0) + 1;
 
@@ -156,6 +157,7 @@ export function GalleryManager({ initialImages }: GalleryManagerProps) {
         });
 
         if (!saved.success || !saved.data) {
+          remainingQueue.push(item);
           toast.error(`${item.title}: ${saved.error || "Save failed"}`);
           continue;
         }
@@ -163,13 +165,18 @@ export function GalleryManager({ initialImages }: GalleryManagerProps) {
         nextImages.push(saved.data);
         URL.revokeObjectURL(item.previewUrl);
         successCount += 1;
-      } catch {
-        toast.error(`Failed to upload ${item.title}.`);
+      } catch (err) {
+        remainingQueue.push(item);
+        const message =
+          err instanceof Error && err.message
+            ? err.message
+            : "Unexpected upload error.";
+        toast.error(`${item.title}: ${message}`);
       }
     }
 
     setImages(nextImages);
-    setQueue([]);
+    setQueue(remainingQueue);
     setUploading(false);
 
     if (successCount > 0) {
