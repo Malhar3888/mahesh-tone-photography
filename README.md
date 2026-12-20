@@ -67,3 +67,4 @@ Official website and studio management admin panel for **Mahesh Tone Photography
 - [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md) — Full table definitions, constraints, and RLS policies.
 "# mahesh-tone-photography" 
 "# mahesh-tone-photography" 
+"# mahesh-tone-photography" 
