@@ -86,18 +86,12 @@ export function HeroSection({ settings, content }: HeroSectionProps) {
             </p>
           ) : null}
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-10 flex items-center justify-center">
             <a
               href={primaryButtonLink}
-              className="inline-flex min-w-[190px] items-center justify-center bg-[#FAF9F6] px-8 py-3.5 text-xs font-medium tracking-[0.18em] text-[#262626] uppercase transition-colors hover:bg-[#A58B70] hover:text-white"
+              className="inline-flex min-w-[210px] items-center justify-center bg-[#FAF9F6] px-8 py-3.5 text-xs font-medium tracking-[0.18em] text-[#262626] uppercase transition-colors hover:bg-[#A58B70] hover:text-white"
             >
               {primaryButtonText}
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex min-w-[190px] items-center justify-center border border-white/75 bg-transparent px-8 py-3.5 text-xs font-medium tracking-[0.18em] text-white uppercase transition-colors hover:bg-white hover:text-[#262626]"
-            >
-              Contact Us
             </a>
           </div>
         </motion.div>

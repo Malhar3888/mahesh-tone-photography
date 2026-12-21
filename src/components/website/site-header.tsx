@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { ProtectedImage } from "@/components/shared/protected-image";
 import { cn } from "@/lib/utils";
 import type { SiteSettings } from "@/types/database";
 
@@ -44,33 +44,21 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link
           href="#home"
-          className="flex items-center gap-3 focus:outline-none"
+          aria-label={`${settings.business_name} — Home`}
+          className="flex h-16 shrink-0 items-center overflow-hidden focus:outline-none"
           onClick={() => setMobileOpen(false)}
         >
-          {settings.logo_url ? (
-            <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[#E8E2DA]/60">
-              <ProtectedImage
-                src={settings.logo_url}
-                alt={settings.business_name}
-                fill
-                sizes="40px"
-                className="object-cover"
-              />
-            </div>
-          ) : null}
-          <div className="flex flex-col">
-            <span className="font-heading text-lg tracking-wide sm:text-xl">
-              {settings.business_name}
-            </span>
-            <span
-              className={cn(
-                "font-accent text-xs tracking-[0.18em] uppercase",
-                scrolled || mobileOpen ? "text-[#77716A]" : "text-white/80"
-              )}
-            >
-              Satara · Est. {new Date().getFullYear() - settings.experience_years}
-            </span>
-          </div>
+          <Image
+            src="/images/mahesh-tone-logo.png"
+            alt="Mahesh Tone Photography Official Logo"
+            width={1024}
+            height={768}
+            priority
+            className={cn(
+              "h-24 w-auto object-contain transition-[filter] duration-300 sm:h-28 lg:h-32",
+              scrolled || mobileOpen ? "brightness-0" : "brightness-100"
+            )}
+          />
         </Link>
 
         {/* Desktop navigation */}
@@ -89,17 +77,6 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
               {item.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className={cn(
-              "px-5 py-2.5 text-xs font-medium tracking-[0.16em] uppercase transition-colors",
-              scrolled
-                ? "border border-[#262626] bg-[#262626] text-white hover:bg-[#A58B70] hover:border-[#A58B70]"
-                : "border border-white/70 bg-white/10 text-white hover:bg-white hover:text-[#262626]"
-            )}
-          >
-            Contact
-          </a>
         </nav>
 
         {/* Mobile menu toggle */}
@@ -121,23 +98,21 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
           className="border-t border-[#E8E2DA] bg-[#FAF9F6] px-6 py-6 md:hidden"
         >
           <div className="flex flex-col space-y-4">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map((item, idx) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-[#E8E2DA]/70 pb-3 text-base font-medium text-[#262626] transition-colors hover:text-[#A58B70]"
+                className={cn(
+                  "text-base font-medium text-[#262626] transition-colors hover:text-[#A58B70]",
+                  idx < NAV_ITEMS.length - 1
+                    ? "border-b border-[#E8E2DA]/70 pb-3"
+                    : "pb-1"
+                )}
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex w-full items-center justify-center bg-[#262626] px-5 py-3 text-xs font-medium tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#A58B70]"
-            >
-              Contact Us
-            </a>
           </div>
         </nav>
       )}

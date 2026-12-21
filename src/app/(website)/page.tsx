@@ -3,7 +3,6 @@ import { PortfolioSection } from "@/components/gallery/portfolio-section";
 import { AboutSection } from "@/components/website/about-section";
 import { ContactSection } from "@/components/website/contact-section";
 import { HeroSection } from "@/components/website/hero-section";
-import { MobileStickyActions } from "@/components/website/mobile-sticky-actions";
 import { ServicesSection } from "@/components/website/services-section";
 import { SiteFooter } from "@/components/website/site-footer";
 import { SiteHeader } from "@/components/website/site-header";
@@ -62,7 +61,6 @@ export default async function HomePage() {
         <ContactSection settings={settings} content={content.contact} />
       </main>
       <SiteFooter settings={settings} />
-      <MobileStickyActions settings={settings} />
       <VisitTracker />
     </>
   );

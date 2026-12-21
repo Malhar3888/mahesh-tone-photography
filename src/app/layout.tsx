@@ -39,6 +39,10 @@ export const metadata: Metadata = {
     "Cinematic Pre Wedding Photography",
     "Mahesh Tone Photography",
   ],
+  icons: {
+    icon: "/images/mahesh-tone-logo.png",
+    apple: "/images/mahesh-tone-logo.png",
+  },
 };
 
 export default function RootLayout({

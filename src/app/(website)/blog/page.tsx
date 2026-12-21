@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { ProtectedImage } from "@/components/shared/protected-image";
@@ -33,8 +34,19 @@ export default async function BlogIndexPage() {
     <div className="min-h-screen bg-[#FAF9F6] text-[#262626]">
       <header className="border-b border-[#E8E2DA] bg-[#FAF9F6]">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
-          <Link href="/" className="font-heading text-xl text-[#262626]">
-            {settings.business_name}
+          <Link
+            href="/"
+            aria-label={`${settings.business_name} — Home`}
+            className="flex h-16 shrink-0 items-center overflow-hidden"
+          >
+            <Image
+              src="/images/mahesh-tone-logo.png"
+              alt="Mahesh Tone Photography Official Logo"
+              width={1024}
+              height={768}
+              priority
+              className="h-24 w-auto object-contain brightness-0 sm:h-28"
+            />
           </Link>
           <Link
             href="/"
