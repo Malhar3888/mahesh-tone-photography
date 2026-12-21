@@ -479,7 +479,7 @@ export function SettingsManager({
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="default" className="capitalize">
-                    {admin.role}
+                    {admin.role.replace(/_/g, " ")}
                   </Badge>
                   <Badge variant="success">Active</Badge>
                 </div>

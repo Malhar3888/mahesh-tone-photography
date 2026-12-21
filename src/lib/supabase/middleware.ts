@@ -83,9 +83,15 @@ export async function updateSession(request: NextRequest) {
       .maybeSingle();
 
     if (adminRecord) {
-      const dashboardUrl = request.nextUrl.clone();
-      dashboardUrl.pathname = "/admin/dashboard";
-      return NextResponse.redirect(dashboardUrl);
+      const requestedRedirect = request.nextUrl.searchParams.get("redirect");
+      const safeTarget =
+        requestedRedirect && requestedRedirect.startsWith("/admin/")
+          ? requestedRedirect
+          : "/admin/dashboard";
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.pathname = safeTarget;
+      targetUrl.search = "";
+      return NextResponse.redirect(targetUrl);
     }
   }
 

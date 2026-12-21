@@ -292,6 +292,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                   type="button"
                   size="sm"
                   variant="ghost"
+                  aria-label={`Delete ${service.title}`}
                   onClick={() => handleDelete(service.id)}
                   className="text-red-600 hover:bg-red-50 hover:text-red-700"
                 >

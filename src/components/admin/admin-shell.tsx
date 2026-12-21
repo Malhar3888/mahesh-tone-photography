@@ -164,28 +164,29 @@ export function AdminShell({
 
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-gray-200 bg-white px-4 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open sidebar"
-              className="rounded-lg border border-gray-200 p-2 text-gray-600 hover:bg-gray-50 lg:hidden"
+              className="shrink-0 rounded-lg border border-gray-200 p-2 text-gray-600 hover:bg-gray-50 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="text-sm font-medium text-gray-500">
-              Mahesh Tone Photography · Admin Panel
+            <span className="truncate text-sm font-medium text-gray-500">
+              <span className="hidden sm:inline">Mahesh Tone Photography · </span>
+              Admin Panel
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/admin/messages"
-              className="relative inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+              className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 sm:px-3"
             >
-              <MessageSquare className="h-3.5 w-3.5 text-[#6038F5]" />
-              <span>Messages</span>
+              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-[#6038F5]" />
+              <span className="hidden xs:inline sm:inline">Messages</span>
               {unreadCount > 0 && (
                 <span className="ml-0.5 rounded-full bg-[#6038F5] px-1.5 py-0.5 text-[10px] font-semibold text-white">
                   {unreadCount}
@@ -196,10 +197,10 @@ export function AdminShell({
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#6038F5] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#4E2AD8]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#6038F5] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#4E2AD8] sm:px-3"
             >
               <span>View Website</span>
-              <ExternalLink className="h-3.5 w-3.5" />
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
             </Link>
           </div>
         </header>
